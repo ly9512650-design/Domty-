@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دومتي | Domty — طعم الحياة الطبيعي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --domty-deep: #002E4D;
+            --domty-blue: #003B5C;
+            --domty-light: #005a8c;
+            --domty-accent: #0077B6;
+            --domty-gold: #D4AF37;
+            --domty-gold-light: #F0D878;
+            --domty-gold-dark: #B8941D;
+            --fresh-teal: #00A896;
+            --fresh-green: #2E8B57;
+            --warm-cream: #FFF8F0;
+            --soft-white: #FAFBFC;
+            --text-dark: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+            --border-light: #E2E8F0;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+            --shadow-gold: 0 8px 30px rgba(212,175,55,0.25);
+            --shadow-blue: 0 8px 30px rgba(0,59,92,0.2);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 999px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: var(--soft-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--soft-white); }
+        ::-webkit-scrollbar-thumb { background: var(--domty-blue); border-radius: 3px; }
+
+        /* ===== LOADER ===== */
+        .loader {
+            position: fixed; inset: 0;
+            background: linear-gradient(135deg, var(--domty-deep), var(--domty-blue));
+            z-index: 99999;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 24px;
+            transition: opacity 0.6s ease, visibility 0.6s;
+        }
+        .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-ring {
+            width: 64px; height: 64px;
+            border: 3px solid rgba(255,255,255,0.15);
+            border-top-color: var(--domty-gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .loader-logo {
+            color: var(--white); font-weight: 900; font-size: 36px;
+            letter-spacing: 3px; text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .loader-dots {
+            display: flex; gap: 6px;
+        }
+        .loader-dots span {
+            width: 8px; height: 8px;
+            background: var(--domty-gold);
+            border-radius: 50%;
+            animation: dotPulse 1.4s ease-in-out infinite;
+        }
+        .loader-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loader-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(0.6); opacity: 0.4; }
+            50% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-bottom: 1px solid rgba(0,59,92,0.06);
+            transition: var(--transition);
+        }
+        header.scrolled {
+            box-shadow: var(--shadow-md);
+            background: rgba(255,255,255,0.96);
+        }
+        .header-container {
+            max-width: 1280px; margin: 0 auto;
+            padding: 12px 24px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none;
+        }
+        .logo-mark {
+            width: 46px; height: 46px;
+            background: linear-gradient(135deg, var(--domty-blue), var(--domty-accent));
+            border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 22px; font-weight: 900;
+            box-shadow: 0 4px 15px rgba(0,59,92,0.3);
+            position: relative; overflow: hidden;
+        }
+        .logo-mark::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.25) 50%, transparent 60%);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-text .brand { color: var(--domty-blue); font-size: 26px; font-weight: 900; line-height: 1; }
+        .logo-text .tagline { color: var(--fresh-teal); font-size: 11px; font-weight: 700; margin-top: 2px; }
+
+        .nav-desktop { display: flex; list-style: none; gap: 6px; }
+        .nav-desktop a {
+            text-decoration: none; color: var(--text-body);
+            font-weight: 700; font-size: 14px;
+            padding: 10px 18px; border-radius: var(--radius-full);
+            transition: var(--transition); position: relative;
+        }
+        .nav-desktop a::before {
+            content: ''; position: absolute; inset: 0;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--domty-blue), var(--domty-accent));
+            opacity: 0; transform: scale(0.85);
+            transition: var(--transition); z-index: -1;
+        }
+        .nav-desktop a:hover, .nav-desktop a.active {
+            color: var(--white);
+        }
+        .nav-desktop a:hover::before, .nav-desktop a.active::before {
+            opacity: 1; transform: scale(1);
+        }
+
+        .mobile-toggle {
+            display: none; width: 44px; height: 44px;
+            border: none; background: var(--soft-white);
+            border-radius: var(--radius-sm);
+            color: var(--domty-blue); font-size: 20px;
+            cursor: pointer; align-items: center; justify-content: center;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed; top: 0; right: -100%;
+            width: 85%; max-width: 340px; height: 100vh;
+            background: var(--white); z-index: 1001;
+            padding: 100px 30px 30px;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+        }
+        .mobile-nav.open { right: 0; }
+        .mobile-nav ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .mobile-nav a {
+            display: block; padding: 14px 20px;
+            text-decoration: none; color: var(--text-body);
+            font-weight: 700; font-size: 16px;
+            border-radius: var(--radius-sm); transition: var(--transition);
+        }
+        .mobile-nav a:hover, .mobile-nav a.active {
+            background: var(--domty-blue); color: var(--white);
+        }
+        .mobile-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+            z-index: 1000; opacity: 0; visibility: hidden;
+            transition: all 0.3s;
+        }
+        .mobile-overlay.open { opacity: 1; visibility: visible; }
+
+        /* ===== PAGE SYSTEM (SPA) ===== */
+        .page {
+            display: none;
+            animation: pageEnter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: calc(100vh - 72px);
+        }
+        .page.active { display: block; }
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            margin-top: 72px;
+            min-height: calc(100vh - 72px);
+            background: linear-gradient(135deg, var(--domty-deep) 0%, var(--domty-blue) 50%, #001a2e 100%);
+            position: relative; overflow: hidden;
+            display: flex; align-items: center;
+        }
+        .hero::before {
+            content: ''; position: absolute;
+            top: -20%; right: -10%; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+        }
+        .hero::after {
+            content: ''; position: absolute;
+            bottom: -10%; left: -5%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(0,168,150,0.08) 0%, transparent 70%);
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -30px) scale(1.05); }
+        }
+        .hero-grid {
+            max-width: 1280px; margin: 0 auto;
+            padding: 60px 24px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 60px; align-items: center;
+            position: relative; z-index: 2;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(212,175,55,0.15);
+            border: 1px solid rgba(212,175,55,0.25);
+            color: var(--domty-gold-light);
+            padding: 8px 20px; border-radius: var(--radius-full);
+            font-size: 13px; font-weight: 700;
+            margin-bottom: 24px; backdrop-filter: blur(10px);
+        }
+        .hero-content h1 {
+            color: var(--white); font-size: 52px;
+            font-weight: 900; line-height: 1.15;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, var(--domty-gold), var(--domty-gold-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-content p {
+            color: rgba(255,255,255,0.75); font-size: 18px;
+            max-width: 480px; margin-bottom: 32px; line-height: 1.8;
+        }
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 14px 32px; border-radius: var(--radius-full);
+            font-family: 'Cairo', sans-serif; font-weight: 800;
+            font-size: 15px; border: none; cursor: pointer;
+            text-decoration: none; transition: var(--transition);
+            position: relative; overflow: hidden;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--domty-gold), var(--domty-gold-light));
+            color: var(--domty-deep); box-shadow: var(--shadow-gold);
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212,175,55,0.4);
+        }
+        .btn-outline {
+            background: transparent; color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+        .btn-outline:hover {
+            background: var(--white); color: var(--domty-blue);
+            border-color: var(--white);
+        }
+        .btn-blue {
+            background: linear-gradient(135deg, var(--domty-blue), var(--domty-accent));
+            color: var(--white); box-shadow: var(--shadow-blue);
+        }
+        .btn-blue:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,59,92,0.3);
+        }
+
+        .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+        .hero-img-wrapper { position: relative; width: 100%; max-width: 520px; }
+        .hero-img-wrapper img {
+            width: 100%; height: auto; border-radius: var(--radius-lg);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            animation: heroFloat 6s ease-in-out infinite;
+            border: 3px solid rgba(255,255,255,0.1);
+        }
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .hero-float-card {
+            position: absolute; background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px); padding: 14px 20px;
+            border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+            display: flex; align-items: center; gap: 12px;
+            font-weight: 700; font-size: 14px; color: var(--domty-blue);
+            animation: cardFloat 5s ease-in-out infinite;
+        }
+        .hero-float-card i { color: var(--fresh-teal); font-size: 20px; }
+        .hf-1 { top: 10%; left: -20px; animation-delay: 0s; }
+        .hf-2 { bottom: 15%; right: -20px; animation-delay: 2s; }
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        .section { padding: 100px 24px; }
+        .section-container { max-width: 1280px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 40px; font-weight: 900; color: var(--domty-blue); margin-bottom: 16px; }
+        .section-header p { color: var(--text-muted); font-size: 18px; max-width: 600px; margin: 0 auto; }
+        .section-line {
+            width: 60px; height: 4px;
+            background: linear-gradient(90deg, var(--domty-gold), var(--domty-gold-light));
+            margin: 16px auto; border-radius: 2px;
+        }
+
+        /* ===== TABS SYSTEM ===== */
+        .tabs-bar {
+            display: flex; justify-content: center; gap: 8px;
+            margin-bottom: 50px; flex-wrap: wrap;
+            position: relative;
+        }
+        .tab-btn {
+            padding: 12px 28px; border-radius: var(--radius-full);
+            border: 2px solid var(--border-light); background: var(--white);
+            color: var(--text-muted); font-family: 'Cairo', sans-serif;
+            font-weight: 700; font-size: 14px; cursor: pointer;
+            transition: var(--transition); display: flex; align-items: center; gap: 8px;
+            position: relative; z-index: 2;
+        }
+        .tab-btn:hover {
+            border-color: var(--domty-blue); color: var(--domty-blue);
+            transform: translateY(-2px);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--domty-blue), var(--domty-accent));
+            color: var(--white); border-color: transparent;
+            box-shadow: var(--shadow-blue); transform: translateY(-2px);
+        }
+        .tab-btn i { font-size: 16px; }
+
+        .tab-panel { display: none; animation: panelEnter 0.4s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes panelEnter {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== PRODUCTS ===== */
+        .products-section { background: var(--soft-white); }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 28px;
+        }
+        .product-card {
+            background: var(--white); border-radius: var(--radius-lg);
+            overflow: hidden; box-shadow: var(--shadow-xs);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition); position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(0,59,92,0.06);
+        }
+        .product-img-wrap {
+            height: 240px; background: linear-gradient(135deg, #f0f7ff 0%, #fff 100%);
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px; position: relative; overflow: hidden;
+        }
+        .product-img-wrap::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(0,168,150,0.04) 0%, transparent 60%);
+        }
+        .product-img-wrap img {
+            max-width: 100%; max-height: 100%; object-fit: contain;
+            transition: transform 0.5s ease; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+            z-index: 1;
+        }
+        .product-card:hover .product-img-wrap img {
+            transform: scale(1.1) rotate(-3deg);
+        }
+        .product-tag {
+            position: absolute; top: 14px; right: 14px;
+            padding: 6px 14px; border-radius: var(--radius-full);
+            font-size: 12px; font-weight: 800; z-index: 2;
+        }
+        .tag-new { background: var(--domty-blue); color: var(--white); }
+        .tag-sale { background: #e11d48; color: var(--white); }
+        .tag-best { background: var(--fresh-teal); color: var(--white); }
+        .tag-hot { background: var(--domty-gold-dark); color: var(--white); }
+
+        .product-body { padding: 22px; }
+        .product-body h3 { font-size: 17px; font-weight: 800; color: var(--domty-blue); margin-bottom: 8px; }
+        .product-body p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
+        .product-meta { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { display: flex; flex-direction: column; gap: 2px; }
+        .price-current { font-size: 22px; font-weight: 900; color: var(--domty-blue); }
+        .price-old { font-size: 14px; color: var(--text-muted); text-decoration: line-through; }
+        .btn-add {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--domty-blue), var(--domty-accent));
+            color: var(--white); border: none;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: var(--transition);
+            font-size: 16px; box-shadow: var(--shadow-blue);
+        }
+        .btn-add:hover {
+            background: linear-gradient(135deg, var(--fresh-teal), var(--fresh-green));
+            transform: scale(1.15) rotate(90deg);
+        }
+
+        /* ===== ABOUT PAGE ===== */
+        .about-hero {
+            margin-top: 72px;
+            background: linear-gradient(135deg, var(--domty-deep), var(--domty-blue));
+            padding: 80px 24px; text-align: center; color: var(--white);
+            position: relative; overflow: hidden;
+        }
+        .about-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"1\" fill=\"rgba(255,255,255,0.1)\"/></svg>');
+            background-size: 40px 40px; opacity: 0.5;
+        }
+        .about-hero h1 { font-size: 44px; font-weight: 900; position: relative; z-index: 2; }
+        .about-hero p { font-size: 18px; opacity: 0.8; margin-top: 12px; position: relative; z-index: 2; }
+
+        .about-tabs { background: var(--white); padding: 30px 24px 0; border-bottom: 1px solid var(--border-light); }
+        .about-tabs .tabs-bar { margin-bottom: 0; }
+        .about-tabs .tab-btn { border-radius: var(--radius-sm) var(--radius-sm) 0 0; border-bottom: none; }
+        .about-tabs .tab-btn.active { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+
+        .about-content-section { padding: 60px 24px; background: var(--soft-white); min-height: 400px; }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 60px; align-items: center;
+        }
+        .about-visual { position: relative; }
+        .about-img-main {
+            width: 100%; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); position: relative; z-index: 2;
+        }
+        .about-accent {
+            position: absolute; bottom: -25px; left: -25px;
+            width: 180px; height: 180px;
+            background: linear-gradient(135deg, var(--domty-gold), var(--domty-gold-light));
+            border-radius: var(--radius-lg); z-index: 1; opacity: 0.85;
+        }
+        .about-text h2 { font-size: 32px; font-weight: 900; color: var(--domty-blue); margin-bottom: 20px; }
+        .about-text h2 span { color: var(--fresh-teal); }
+        .about-text p { color: var(--text-body); font-size: 16px; line-height: 1.9; margin-bottom: 16px; }
+
+        .stats-row {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px;
+        }
+        .stat-box {
+            background: var(--white); border: 1px solid var(--border-light);
+            border-radius: var(--radius-md); padding: 24px 16px;
+            text-align: center; transition: var(--transition);
+        }
+        .stat-box:hover {
+            background: var(--domty-blue); transform: translateY(-5px);
+            box-shadow: var(--shadow-blue); border-color: transparent;
+        }
+        .stat-box:hover h4 { color: var(--domty-gold); }
+        .stat-box:hover p { color: rgba(255,255,255,0.9); }
+        .stat-box h4 { font-size: 32px; font-weight: 900; color: var(--domty-blue); margin-bottom: 4px; transition: color 0.3s; }
+        .stat-box p { font-size: 13px; font-weight: 700; color: var(--text-muted); margin: 0; transition: color 0.3s; }
+
+        .mission-cards {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+        }
+        .mission-card {
+            background: var(--white); border-radius: var(--radius-lg);
+            padding: 32px; box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light); transition: var(--transition);
+        }
+        .mission-card:hover {
+            transform: translateY(-5px); box-shadow: var(--shadow-md);
+            border-color: rgba(0,59,92,0.1);
+        }
+        .mission-card .icon {
+            width: 60px; height: 60px; border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--domty-blue), var(--domty-accent));
+            color: var(--white); display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 16px;
+        }
+        .mission-card h3 { font-size: 20px; font-weight: 800; color: var(--domty-blue); margin-bottom: 10px; }
+        .mission-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+        .factory-gallery {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;
+        }
+        .factory-card {
+            background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+            box-shadow: var(--shadow-sm); transition: var(--transition);
+        }
+        .factory-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .factory-card img { width: 100%; height: 220px; object-fit: cover; }
+        .factory-card .info { padding: 20px; }
+        .factory-card h4 { font-size: 18px; font-weight: 800; color: var(--domty-blue); margin-bottom: 6px; }
+        .factory-card p { font-size: 14px; color: var(--text-muted); }
+
+        /* ===== FEATURES (Glassmorphism) ===== */
+        .features-section {
+            background: linear-gradient(135deg, var(--domty-deep) 0%, var(--domty-blue) 100%);
+            position: relative; overflow: hidden;
+        }
+        .features-section::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"20\" cy=\"20\" r=\"1.5\" fill=\"rgba(255,255,255,0.04)\"/><circle cx=\"80\" cy=\"40\" r=\"2\" fill=\"rgba(255,255,255,0.04)\"/><circle cx=\"40\" cy=\"80\" r=\"1.5\" fill=\"rgba(255,255,255,0.04)\"/></svg>');
+            background-size: 100px 100px;
+        }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+            position: relative; z-index: 2;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius-lg); padding: 40px 28px;
+            text-align: center; color: var(--white); transition: var(--transition);
+        }
+        .feature-card:hover {
+            background: rgba(255,255,255,0.14);
+            transform: translateY(-8px);
+            border-color: rgba(255,255,255,0.25);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .feature-icon {
+            width: 70px; height: 70px;
+            background: linear-gradient(135deg, var(--domty-gold), var(--domty-gold-light));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px; font-size: 28px; color: var(--domty-deep);
+            box-shadow: 0 8px 20px rgba(212,175,55,0.3);
+        }
+        .feature-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+        .feature-card p { font-size: 14px; opacity: 0.85; line-height: 1.7; }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section { background: var(--warm-cream); }
+        .testimonials-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px;
+        }
+        .testimonial-card {
+            background: var(--white); border-radius: var(--radius-lg);
+            padding: 32px; box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.02); position: relative; transition: var(--transition);
+        }
+        .testimonial-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .testimonial-card::before {
+            content: '\"'; position: absolute;
+            top: 20px; right: 24px; font-size: 80px;
+            color: var(--domty-blue); opacity: 0.05; font-weight: 900; line-height: 1;
+        }
+        .stars { color: var(--domty-gold); margin-bottom: 16px; font-size: 16px; }
+        .testimonial-text { color: var(--text-body); font-size: 15px; line-height: 1.9; margin-bottom: 24px; }
+        .testimonial-author { display: flex; align-items: center; gap: 14px; }
+        .author-avatar {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--domty-blue), var(--fresh-teal));
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-weight: 800; font-size: 18px; flex-shrink: 0;
+        }
+        .author-info h4 { color: var(--domty-blue); font-size: 16px; font-weight: 800; }
+        .author-info p { color: var(--text-muted); font-size: 13px; font-weight: 600; }
+
+        /* ===== NEWS PAGE ===== */
+        .news-hero {
+            margin-top: 72px; background: linear-gradient(135deg, var(--domty-deep), var(--domty-blue));
+            padding: 60px 24px; text-align: center; color: var(--white);
+        }
+        .news-hero h1 { font-size: 40px; font-weight: 900; }
+        .news-hero p { opacity: 0.8; margin-top: 10px; font-size: 16px; }
+        .news-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;
+            padding: 60px 24px; max-width: 1280px; margin: 0 auto;
+        }
+        .news-card {
+            background: var(--white); border-radius: var(--radius-lg);
+            overflow: hidden; box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light); transition: var(--transition);
+        }
+        .news-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .news-card .thumb {
+            height: 200px; background: linear-gradient(135deg, var(--domty-blue), var(--domty-accent));
+            display: flex; align-items: center; justify-content: center; color: var(--white);
+            font-size: 60px;
+        }
+        .news-card .content { padding: 24px; }
+        .news-card .date { font-size: 12px; color: var(--fresh-teal); font-weight: 700; margin-bottom: 8px; }
+        .news-card h3 { font-size: 18px; font-weight: 800; color: var(--domty-blue); margin-bottom: 10px; }
+        .news-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+        .news-card .read-more {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--domty-blue); font-weight: 700; font-size: 14px;
+            text-decoration: none; transition: gap 0.3s;
+        }
+        .news-card .read-more:hover { gap: 10px; }
+
+        /* ===== CAREERS PAGE ===== */
+        .careers-hero {
+            margin-top: 72px; background: linear-gradient(135deg, var(--domty-deep), var(--domty-blue));
+            padding: 60px 24px; text-align: center; color: var(--white);
+        }
+        .careers-hero h1 { font-size: 40px; font-weight: 900; }
+        .careers-hero p { opacity: 0.8; margin-top: 10px; }
+        .jobs-container { max-width: 1280px; margin: 0 auto; padding: 60px 24px; }
+        .job-card {
+            background: var(--white); border-radius: var(--radius-lg);
+            padding: 28px; margin-bottom: 20px;
+            box-shadow: var(--shadow-sm); border: 1px solid var(--border-light);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+            transition: var(--transition);
+        }
+        .job-card:hover { transform: translateX(-8px); box-shadow: var(--shadow-md); border-color: rgba(0,59,92,0.1); }
+        .job-info h3 { font-size: 20px; font-weight: 800; color: var(--domty-blue); margin-bottom: 6px; }
+        .job-info .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        .job-info .tags span {
+            font-size: 12px; padding: 4px 12px; border-radius: var(--radius-full);
+            background: var(--soft-white); color: var(--text-muted); font-weight: 600;
+        }
+        .job-info .tags span.highlight { background: rgba(0,168,150,0.1); color: var(--fresh-teal); }
+        .btn-apply {
+            padding: 10px 28px; background: linear-gradient(135deg, var(--domty-blue), var(--domty-accent));
+            color: var(--white); border: none; border-radius: var(--radius-full);
+            font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 14px;
+            cursor: pointer; transition: var(--transition);
+        }
+        .btn-apply:hover { transform: scale(1.05); box-shadow: var(--shadow-blue); }
+
+        /* ===== CONTACT ===== */
+        .contact-hero {
+            margin-top: 72px; background: linear-gradient(135deg, var(--domty-deep), var(--domty-blue));
+            padding: 60px 24px; text-align: center; color: var(--white);
+        }
+        .contact-hero h1 { font-size: 40px; font-weight: 900; }
+        .contact-hero p { opacity: 0.8; margin-top: 10px; }
+        .contact-section { padding: 80px 24px; background: var(--soft-white); }
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1280px; margin: 0 auto;
+        }
+        .contact-info h2 { font-size: 32px; font-weight: 900; color: var(--domty-blue); margin-bottom: 20px; }
+        .contact-info > p { color: var(--text-body); font-size: 16px; line-height: 1.9; margin-bottom: 32px; }
+        .contact-item {
+            display: flex; align-items: center; gap: 16px;
+            margin-bottom: 20px; padding: 16px;
+            border-radius: var(--radius-md); background: var(--white);
+            transition: var(--transition); border: 1px solid transparent;
+        }
+        .contact-item:hover {
+            border-color: var(--border-light); transform: translateX(-5px);
+            box-shadow: var(--shadow-sm);
+        }
+        .contact-icon {
+            width: 52px; height: 52px;
+            background: linear-gradient(135deg, var(--domty-blue), var(--domty-accent));
+            border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 20px; flex-shrink: 0;
+        }
+        .contact-item h4 { color: var(--domty-blue); font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+        .contact-item p { color: var(--text-muted); font-size: 14px; font-weight: 600; }
+
+        .contact-form-wrap {
+            background: var(--white); padding: 40px;
+            border-radius: var(--radius-lg); border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--domty-blue); font-weight: 700; font-size: 14px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 14px 18px;
+            border: 2px solid var(--border-light); border-radius: var(--radius-sm);
+            font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 600;
+            transition: var(--transition); background: var(--soft-white); color: var(--text-dark);
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none; border-color: var(--domty-blue);
+            box-shadow: 0 0 0 4px rgba(0,59,92,0.08);
+        }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .btn-submit {
+            width: 100%; padding: 16px;
+            background: linear-gradient(135deg, var(--domty-blue), var(--domty-accent));
+            color: var(--white); border: none; border-radius: var(--radius-sm);
+            font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 800;
+            cursor: pointer; transition: var(--transition);
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: var(--shadow-blue); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, var(--domty-deep) 0%, var(--domty-blue) 100%);
+            color: var(--white); padding: 80px 24px 24px; position: relative;
+        }
+        footer::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--domty-gold), var(--fresh-teal), var(--domty-gold));
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 40px; margin-bottom: 60px; max-width: 1280px; margin: 0 auto 60px;
+        }
+        .footer-brand h3 {
+            font-size: 32px; font-weight: 900; margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--white), var(--domty-gold-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .footer-brand p { opacity: 0.75; font-size: 14px; line-height: 1.9; margin-bottom: 24px; }
+        .socials { display: flex; gap: 12px; }
+        .socials a {
+            width: 42px; height: 42px; background: rgba(255,255,255,0.1);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--white); text-decoration: none; transition: var(--transition);
+            font-size: 16px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .socials a:hover {
+            background: var(--domty-gold); color: var(--domty-deep);
+            transform: translateY(-4px); border-color: var(--domty-gold);
+        }
+        .footer-links h4 { font-size: 18px; font-weight: 800; margin-bottom: 24px; color: var(--domty-gold-light); }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 14px; }
+        .footer-links a {
+            color: rgba(255,255,255,0.7); text-decoration: none;
+            font-size: 14px; font-weight: 600; transition: var(--transition);
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .footer-links a:hover { color: var(--domty-gold-light); padding-right: 5px; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px; text-align: center; font-size: 14px;
+            opacity: 0.6; font-weight: 600; max-width: 1280px; margin: 0 auto;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
+        .reveal-delay-3 { transition-delay: 0.45s; }
+        .reveal-delay-4 { transition-delay: 0.6s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+            .hero-content h1 { font-size: 38px; }
+            .hero-visual { order: -1; }
+            .about-visual { order: -1; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-desktop { display: none; }
+            .mobile-toggle { display: flex; }
+            .hero { min-height: auto; padding: 40px 0; }
+            .hero-content h1 { font-size: 28px; }
+            .hero-img-wrapper { max-width: 320px; }
+            .hero-float-card { display: none; }
+            .section { padding: 60px 20px; }
+            .section-header h2 { font-size: 26px; }
+            .stats-row { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .socials { justify-content: center; }
+            .contact-form-wrap { padding: 24px; }
+            .tabs-bar { gap: 6px; }
+            .tab-btn { padding: 10px 16px; font-size: 13px; }
+            .about-hero h1, .news-hero h1, .careers-hero h1, .contact-hero h1 { font-size: 28px; }
+            .job-card { flex-direction: column; align-items: flex-start; }
+            .news-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-logo">DOMTY</div>
+        <div class="loader-dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileNav()"></div>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="#home" onclick="navigateTo('home'); closeMobileNav();" class="active">الرئيسية</a></li>
+            <li><a href="#products" onclick="navigateTo('products'); closeMobileNav();">منتجاتنا</a></li>
+            <li><a href="#about" onclick="navigateTo('about'); closeMobileNav();">عن دومتي</a></li>
+            <li><a href="#news" onclick="navigateTo('news'); closeMobileNav();">الأخبار</a></li>
+            <li><a href="#careers" onclick="navigateTo('careers'); closeMobileNav();">الوظائف</a></li>
+            <li><a href="#contact" onclick="navigateTo('contact'); closeMobileNav();">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="header-container">
+            <a href="#home" class="logo" onclick="navigateTo('home')">
+                <div class="logo-mark">D</div>
+                <div class="logo-text">
+                    <span class="brand">دومتي</span>
+                    <span class="tagline">طعم الحياة الطبيعي</span>
+                </div>
+            </a>
+            <ul class="nav-desktop">
+                <li><a href="#home" onclick="navigateTo('home')" class="active" data-page="home">الرئيسية</a></li>
+                <li><a href="#products" onclick="navigateTo('products')" data-page="products">منتجاتنا</a></li>
+                <li><a href="#about" onclick="navigateTo('about')" data-page="about">عن دومتي</a></li>
+                <li><a href="#news" onclick="navigateTo('news')" data-page="news">الأخبار</a></li>
+                <li><a href="#careers" onclick="navigateTo('careers')" data-page="careers">الوظائف</a></li>
+                <li><a href="#contact" onclick="navigateTo('contact')" data-page="contact">تواصل معنا</a></li>
+            </ul>
+            <button class="mobile-toggle" onclick="openMobileNav()" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div class="page active" id="page-home">
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="hero-grid">
+                <div class="hero-content reveal">
+                    <div class="hero-badge">
+                        <i class="fas fa-certificate"></i>
+                        أكبر منتج للأجبان في مصر
+                    </div>
+                    <h1>
+                        طعم الحياة
+                        <span class="highlight">الطبيعي والصحّي</span>
+                    </h1>
+                    <p>
+                        منذ عام 1984، دومتي تقدم لك أجود منتجات الألبان والأجبان والعصائر الطبيعية. مصنعنا في مدينة 6 أكتوبر يضمن لك الطازج كل يوم.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#products" class="btn btn-gold" onclick="navigateTo('products')">
+                            <i class="fas fa-shopping-basket"></i>
+                            اكتشف المنتجات
+                        </a>
+                        <a href="#about" class="btn btn-outline" onclick="navigateTo('about')">
+                            <i class="fas fa-play"></i>
+                            قصة نجاحنا
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual reveal reveal-delay-2">
+                    <div class="hero-img-wrapper">
+                        <img src="https://kimi-web-img.moonshot.cn/img/domty.org/7adb4847d68559104304997829d530eae48c56db.webp" alt="منتجات دومتي">
+                        <div class="hero-float-card hf-1">
+                            <i class="fas fa-leaf"></i>
+                            <span>100% طبيعي</span>
+                        </div>
+                        <div class="hero-float-card hf-2">
+                            <i class="fas fa-award"></i>
+                            <span>حاصلين على ISO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="section features-section" id="features">
+            <div class="section-container">
+                <div class="section-header reveal" style="color: white;">
+                    <h2 style="color: white;">لماذا تختار دومتي؟</h2>
+                    <div class="section-line" style="background: linear-gradient(90deg, var(--domty-gold), var(--domty-gold-light));"></div>
+                    <p style="color: rgba(255,255,255,0.75);">نضمن لك الجودة في كل منتج</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card reveal">
+                        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                        <h3>100% طبيعي</h3>
+                        <p>مواد خام طبيعية 100% بدون إضافات ضارة أو مواد حافظة اصطناعية</p>
+                    </div>
+                    <div class="feature-card reveal reveal-delay-1">
+                        <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                        <h3>شهادات عالمية</h3>
+                        <p>حاصلين على شهادات ISO وHACCP لضمان أعلى معايير السلامة الغذائية</p>
+                    </div>
+                    <div class="feature-card reveal reveal-delay-2">
+                        <div class="feature-icon"><i class="fas fa-industry"></i></div>
+                        <h3>تقنيات حديثة</h3>
+                        <p>أحدث خطوط الإنتاج العالمية في مصنع 6 أكتوبر لضمان الطازج يومياً</p>
+                    </div>
+                    <div class="feature-card reveal reveal-delay-3">
+                        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                        <h3>صحة عائلتك</h3>
+                        <p>منتجات غنية بالفيتامينات والمعادن الأساسية لصحة أفضل لأسرتك</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Products Preview -->
+        <section class="section products-section">
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <h2>أشهر منتجاتنا</h2>
+                    <div class="section-line"></div>
+                    <p>اكتشف الأكثر مبيعاً من منتجات دومتي الطازجة</p>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card reveal">
+                        <div class="product-img-wrap">
+                            <img src="https://kimi-web-img.moonshot.cn/img/domty.org/bc2f107a7cfd29fa4b56c4286df0a9ffcd4ea97c.jpg" alt="جبن دومتي">
+                            <span class="product-tag tag-best">الأكثر مبيعاً</span>
+                        </div>
+                        <div class="product-body">
+                            <h3>جبن دومتي صحي وطبيعي</h3>
+                            <p>جبنة بيضاء صحية خالية من الزيوت النباتية، غنية بالبروتين</p>
+                            <div class="product-meta">
+                                <div class="product-price">
+                                    <span class="price-current">45.00 جنيه</span>
+                                    <span class="price-old">55.00 جنيه</span>
+                                </div>
+                                <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card reveal reveal-delay-1">
+                        <div class="product-img-wrap">
+                            <img src="https://kimi-web-img.moonshot.cn/img/domty.org/c8877d7ff4f2b699c43cc605d9f80f15f283227e.webp" alt="حليب دومتي">
+                            <span class="product-tag tag-hot">طازج</span>
+                        </div>
+                        <div class="product-body">
+                            <h3>حليب دومتي طازج</h3>
+                            <p>حليب 100% طازج بأنواعه: كامل، نصف دسم، وخالي الدسم</p>
+                            <div class="product-meta">
+                                <div class="product-price">
+                                    <span class="price-current">22.00 جنيه</span>
+                                </div>
+                                <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card reveal reveal-delay-2">
+                        <div class="product-img-wrap">
+                            <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/d6f5422f444f183ec927eb9796ca1c7ae218eef5.jpg" alt="عصير دومتي">
+                            <span class="product-tag tag-new">جديد</span>
+                        </div>
+                        <div class="product-body">
+                            <h3>عصير بليندز مانجو وجوافة</h3>
+                            <p>عصير طبيعي 100% من مانجو وجوافة طازجة، 1 لتر</p>
+                            <div class="product-meta">
+                                <div class="product-price">
+                                    <span class="price-current">28.00 جنيه</span>
+                                </div>
+                                <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card reveal reveal-delay-3">
+                        <div class="product-img-wrap">
+                            <img src="https://kimi-web-img.moonshot.cn/img/domty.org/cad84412c04e903c18c92e46b239821e7024c7de.webp" alt="كرواسان دومتي">
+                            <span class="product-tag tag-sale">عرض خاص</span>
+                        </div>
+                        <div class="product-body">
+                            <h3>كرواسان دومتي متنوع</h3>
+                            <p>كرواسان شوكولاتة، فستق، توت، بيسترما — طازج يومياً</p>
+                            <div class="product-meta">
+                                <div class="product-price">
+                                    <span class="price-current">15.00 جنيه</span>
+                                    <span class="price-old">20.00 جنيه</span>
+                                </div>
+                                <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#products" class="btn btn-blue" onclick="navigateTo('products')">
+                        <i class="fas fa-th-large"></i>
+                        عرض كل المنتجات
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section testimonials-section" id="testimonials">
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <h2>آراء عملائنا</h2>
+                    <div class="section-line"></div>
+                    <p>شوف إيه اللي بيقولوه عملائنا عن منتجات دومتي</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card reveal">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            أنا بشتري جبنة دومتي من سنين وما غيرتهاش. الجودة فعلاً ممتازة والطعم طبيعي. العيلة كلها بتحبها!
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">أ</div>
+                            <div class="author-info"><h4>أحمد محمود</h4><p>عميل منذ 8 سنوات</p></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal reveal-delay-1">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            أولادي بيحبوا عصير الكوكتيل من دومتي جداً. أنا مطمئنة لأني عارفة إنه طبيعي 100%. شكراً دومتي!
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">ف</div>
+                            <div class="author-info"><h4>فاطمة علي</h4><p>أم لثلاثة أطفال</p></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal reveal-delay-2">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            الكرواسان الشوكولاتة من دومتي فعلاً مميز. طازج وطعمه لذيذ. وبنصح بيه كل صحابي.
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">م</div>
+                            <div class="author-info"><h4>محمد سعيد</h4><p>صاحب كافيه</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PRODUCTS PAGE ==================== -->
+    <div class="page" id="page-products">
+        <section class="products-section" style="margin-top: 72px; padding-top: 60px;">
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <h2>كل منتجاتنا</h2>
+                    <div class="section-line"></div>
+                    <p>اختيار واسع من منتجات دومتي الطازجة بأعلى معايير الجودة العالمية</p>
+                </div>
+
+                <div class="tabs-bar reveal">
+                    <button class="tab-btn active" onclick="switchTab(this, 'all-products')">
+                        <i class="fas fa-th-large"></i> الكل
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'cheese-tab')">
+                        <i class="fas fa-cheese"></i> الأجبان
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'milk-tab')">
+                        <i class="fas fa-glass-whiskey"></i> الألبان
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'juice-tab')">
+                        <i class="fas fa-lemon"></i> العصائر
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'bakery-tab')">
+                        <i class="fas fa-bread-slice"></i> المخبوزات
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'sandwich-tab')">
+                        <i class="fas fa-hamburger"></i> السندويشات
+                    </button>
+                </div>
+
+                <!-- ALL PRODUCTS -->
+                <div class="tab-panel active" id="all-products">
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/bc2f107a7cfd29fa4b56c4286df0a9ffcd4ea97c.jpg" alt="جبن دومتي">
+                                <span class="product-tag tag-best">الأكثر مبيعاً</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>جبن دومتي صحي وطبيعي</h3>
+                                <p>جبنة بيضاء صحية خالية من الزيوت النباتية، غنية بالبروتين والكالسيوم</p>
+                                <div class="product-meta">
+                                    <div class="product-price">
+                                        <span class="price-current">45.00 جنيه</span>
+                                        <span class="price-old">55.00 جنيه</span>
+                                    </div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/bb3195f336cf28190baa8b2e7855d0e62b268542.webp" alt="جبن بليس">
+                                <span class="product-tag tag-new">جديد</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>جبن بليس متنوع النكهات</h3>
+                                <p>مجموعة جبن بليس بأشهى النكهات: زعتر، فلفل، ثوم، وبلين</p>
+                                <div class="product-meta">
+                                    <div class="product-price">
+                                        <span class="price-current">38.00 جنيه</span>
+                                        <span class="price-old">45.00 جنيه</span>
+                                    </div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/talabat.dhmedia.io/c6a8619d5ea843e8ca7e5f7bb443cdd0e49c063c.jpg" alt="جبنة كريمي">
+                            </div>
+                            <div class="product-body">
+                                <h3>جبنة كريمي سبريد بلين</h3>
+                                <p>جبنة كريمية ناعمة القوام مثالية للساندوتشات والفطائر، 380 جرام</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">52.00 جنيه</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/gourmetegypt.com/f9ed421d0ffe20fdb3f7aeea1881c50c731007ee.jpg" alt="جبنة كريمي رومي">
+                                <span class="product-tag tag-sale">خصم 15%</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>جبنة كريمي بالرومي</h3>
+                                <p>مزيج فريد من الجبنة الكريمية والرومي بنكهة غنية ومميزة</p>
+                                <div class="product-meta">
+                                    <div class="product-price">
+                                        <span class="price-current">58.00 جنيه</span>
+                                        <span class="price-old">68.00 جنيه</span>
+                                    </div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/c8877d7ff4f2b699c43cc605d9f80f15f283227e.webp" alt="حليب دومتي">
+                                <span class="product-tag tag-hot">طازج</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>حليب دومتي طازج</h3>
+                                <p>حليب 100% طازج بأنواعه: كامل الدسم، نصف الدسم، وخالي الدسم</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">22.00 جنيه</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/7adb4847d68559104304997829d530eae48c56db.webp" alt="حليب UHT">
+                            </div>
+                            <div class="product-body">
+                                <h3>حليب دومتي UHT</h3>
+                                <p>حليب UHT طويل الأمد بأحجام مختلفة، مثالي للمنزل والمكتب</p>
+                                <div class="product-meta">
+                                    <div class="product-price">
+                                        <span class="price-current">35.00 جنيه</span>
+                                        <span class="price-old">40.00 جنيه</span>
+                                    </div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/d6f5422f444f183ec927eb9796ca1c7ae218eef5.jpg" alt="عصير بليندز">
+                                <span class="product-tag tag-new">جديد</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>عصير بليندز مانجو وجوافة</h3>
+                                <p>عصير طبيعي 100% من مانجو وجوافة طازجة، حجم 1 لتر</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">28.00 جنيه</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/141516d1c93c4dc1f4ff9a3b47a07a566a40f268.jpg" alt="عصير كوكتيل">
+                                <span class="product-tag tag-sale">عرض خاص</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>عصير كوكتيل بريميوم</h3>
+                                <p>مزيج فاخر من الفواكه الطازجة: أناناس، مانجو، برتقال، تفاح</p>
+                                <div class="product-meta">
+                                    <div class="product-price">
+                                        <span class="price-current">18.00 جنيه</span>
+                                        <span class="price-old">24.00 جنيه</span>
+                                    </div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/cad84412c04e903c18c92e46b239821e7024c7de.webp" alt="كرواسان">
+                                <span class="product-tag tag-best">الأكثر مبيعاً</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>كرواسان دومتي متنوع</h3>
+                                <p>كرواسان شوكولاتة، فستق، توت، بيسترما، وجبنة إيدام</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">15.00 جنيه</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/7adb4847d68559104304997829d530eae48c56db.webp" alt="سندويشات">
+                                <span class="product-tag tag-hot">طازج</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>سندويشات جاهزة دومتي</h3>
+                                <p>سندويشات طازجة بمذاقات مميزة: جبنة، بيسترما، وشاورما</p>
+                                <div class="product-meta">
+                                    <div class="product-price">
+                                        <span class="price-current">25.00 جنيه</span>
+                                        <span class="price-old">30.00 جنيه</span>
+                                    </div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/bc2f107a7cfd29fa4b56c4286df0a9ffcd4ea97c.jpg" alt="موزاريلا">
+                                <span class="product-tag tag-new">جديد</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>موزاريلا دومتي</h3>
+                                <p>جبنة موزاريلا عالية الجودة مثالية للبيتزا والمعجنات</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">65.00 جنيه</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/bb3195f336cf28190baa8b2e7855d0e62b268542.webp" alt="زبادي">
+                                <span class="product-tag tag-sale">خصم 20%</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>زبادي يوناني دومتي</h3>
+                                <p>زبادي يوناني قليل الدسم غني بالبروتين والبروبيوتيك</p>
+                                <div class="product-meta">
+                                    <div class="product-price">
+                                        <span class="price-current">12.00 جنيه</span>
+                                        <span class="price-old">15.00 جنيه</span>
+                                    </div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHEESE ONLY -->
+                <div class="tab-panel" id="cheese-tab">
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/bc2f107a7cfd29fa4b56c4286df0a9ffcd4ea97c.jpg" alt="جبن دومتي">
+                                <span class="product-tag tag-best">الأكثر مبيعاً</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>جبن دومتي صحي وطبيعي</h3>
+                                <p>جبنة بيضاء صحية خالية من الزيوت النباتية</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">45.00 جنيه</span><span class="price-old">55.00</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/bb3195f336cf28190baa8b2e7855d0e62b268542.webp" alt="جبن بليس">
+                                <span class="product-tag tag-new">جديد</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>جبن بليس متنوع النكهات</h3>
+                                <p>زعتر، فلفل، ثوم، وبلين</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">38.00 جنيه</span><span class="price-old">45.00</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/talabat.dhmedia.io/c6a8619d5ea843e8ca7e5f7bb443cdd0e49c063c.jpg" alt="كريمي">
+                            </div>
+                            <div class="product-body">
+                                <h3>جبنة كريمي سبريد بلين</h3>
+                                <p>ناعمة القوام مثالية للساندوتشات، 380 جرام</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">52.00 جنيه</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/gourmetegypt.com/f9ed421d0ffe20fdb3f7aeea1881c50c731007ee.jpg" alt="كريمي رومي">
+                                <span class="product-tag tag-sale">خصم 15%</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>جبنة كريمي بالرومي</h3>
+                                <p>مزيج فريد بنكهة غنية ومميزة</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">58.00 جنيه</span><span class="price-old">68.00</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MILK ONLY -->
+                <div class="tab-panel" id="milk-tab">
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/c8877d7ff4f2b699c43cc605d9f80f15f283227e.webp" alt="حليب طازج">
+                                <span class="product-tag tag-hot">طازج</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>حليب دومتي طازج</h3>
+                                <p>كامل، نصف دسم، وخالي الدسم</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">22.00 جنيه</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/7adb4847d68559104304997829d530eae48c56db.webp" alt="حليب UHT">
+                            </div>
+                            <div class="product-body">
+                                <h3>حليب دومتي UHT</h3>
+                                <p>طويل الأمد بأحجام مختلفة</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">35.00 جنيه</span><span class="price-old">40.00</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JUICE ONLY -->
+                <div class="tab-panel" id="juice-tab">
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/d6f5422f444f183ec927eb9796ca1c7ae218eef5.jpg" alt="بليندز">
+                                <span class="product-tag tag-new">جديد</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>عصير بليندز مانجو وجوافة</h3>
+                                <p>طبيعي 100%، 1 لتر</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">28.00 جنيه</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/141516d1c93c4dc1f4ff9a3b47a07a566a40f268.jpg" alt="كوكتيل">
+                                <span class="product-tag tag-sale">عرض خاص</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>عصير كوكتيل بريميوم</h3>
+                                <p>أناناس، مانجو، برتقال، تفاح</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">18.00 جنيه</span><span class="price-old">24.00</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAKERY ONLY -->
+                <div class="tab-panel" id="bakery-tab">
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/cad84412c04e903c18c92e46b239821e7024c7de.webp" alt="كرواسان">
+                                <span class="product-tag tag-best">الأكثر مبيعاً</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>كرواسان دومتي متنوع</h3>
+                                <p>شوكولاتة، فستق، توت، بيسترما</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">15.00 جنيه</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SANDWICH ONLY -->
+                <div class="tab-panel" id="sandwich-tab">
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-img-wrap">
+                                <img src="https://kimi-web-img.moonshot.cn/img/domty.org/7adb4847d68559104304997829d530eae48c56db.webp" alt="سندويشات">
+                                <span class="product-tag tag-hot">طازج</span>
+                            </div>
+                            <div class="product-body">
+                                <h3>سندويشات جاهزة دومتي</h3>
+                                <p>جبنة، بيسترما، وشاورما</p>
+                                <div class="product-meta">
+                                    <div class="product-price"><span class="price-current">25.00 جنيه</span><span class="price-old">30.00</span></div>
+                                    <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== ABOUT PAGE ==================== -->
+    <div class="page" id="page-about">
+        <div class="about-hero">
+            <h1>عن دومتي</h1>
+            <p>قصة نجاح منذ عام 1984</p>
+        </div>
+        <div class="about-tabs">
+            <div class="tabs-bar" style="margin-bottom: 0;">
+                <button class="tab-btn active" onclick="switchAboutTab(this, 'story')">قصتنا</button>
+                <button class="tab-btn" onclick="switchAboutTab(this, 'mission')">الرؤية والرسالة</button>
+                <button class="tab-btn" onclick="switchAboutTab(this, 'factory')">المصنع</button>
+                <button class="tab-btn" onclick="switchAboutTab(this, 'certs')">الشهادات</button>
+            </div>
+        </div>
+        <div class="about-content-section">
+            <div class="section-container">
+                <!-- Story Panel -->
+                <div class="tab-panel active" id="story">
+                    <div class="about-grid">
+                        <div class="about-visual reveal">
+                            <img src="https://kimi-web-img.moonshot.cn/img/dairybusinessmea.com/5e8190853a82a7c9ba220e116dd79ef1e068e43b.png" alt="منتجات دومتي" class="about-img-main">
+                            <div class="about-accent"></div>
+                        </div>
+                        <div class="about-text reveal reveal-delay-2">
+                            <h2>قصة نجاح <span>دومتي</span> منذ 1984</h2>
+                            <p>
+                                تأسست شركة العربية للصناعات الغذائية (دومتي) عام 1984، وأصبحت اليوم واحدة من أكبر منتجي الأجبان في مصر بحصة سوقية تتجاوز 40%.
+                            </p>
+                            <p>
+                                ننتج تشكيلة واسعة تشمل: الأجبان (تتراباك، أنابيب بلاستيك، موزاريلا، سبريد)، الألبان، العصائر الطبيعية، والمخبوزات.
+                            </p>
+                            <div class="stats-row">
+                                <div class="stat-box"><h4>+40%</h4><p>حصة السوق</p></div>
+                                <div class="stat-box"><h4>+50</h4><p>منتج متنوع</p></div>
+                                <div class="stat-box"><h4>2</h4><p>مصنع في مصر</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Panel -->
+                <div class="tab-panel" id="mission">
+                    <div class="section-header" style="margin-bottom: 40px;">
+                        <h2>رؤيتنا ورسالتنا</h2>
+                        <div class="section-line"></div>
+                    </div>
+                    <div class="mission-cards">
+                        <div class="mission-card reveal">
+                            <div class="icon"><i class="fas fa-eye"></i></div>
+                            <h3>رؤيتنا</h3>
+                            <p>أن نكون الخيار الأول للأسرة المصرية في منتجات الألبان والأجبان الطازجة والصحية، وأن نوسع حضورنا في الأسواق العالمية.</p>
+                        </div>
+                        <div class="mission-card reveal reveal-delay-1">
+                            <div class="icon"><i class="fas fa-bullseye"></i></div>
+                            <h3>رسالتنا</h3>
+                            <p>تقديم منتجات غذائية عالية الجودة وآمنة باستخدام أحدث التقنيات والمواد الخام الطبيعية 100% لصحة أفضل.</p>
+                        </div>
+                        <div class="mission-card reveal reveal-delay-2">
+                            <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+                            <h3>قيمنا</h3>
+                            <p>الجودة، النزاهة، الابتكار، المسؤولية الاجتماعية، والالتزام بأعلى معايير السلامة الغذائية في كل خطوة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Factory Panel -->
+                <div class="tab-panel" id="factory">
+                    <div class="section-header" style="margin-bottom: 40px;">
+                        <h2>مصنع دومتي</h2>
+                        <div class="section-line"></div>
+                        <p>أحدث التقنيات العالمية في مدينة 6 أكتوبر</p>
+                    </div>
+                    <div class="factory-gallery">
+                        <div class="factory-card reveal">
+                            <div class="thumb"><i class="fas fa-industry"></i></div>
+                            <div class="info">
+                                <h4>خطوط إنتاج حديثة</h4>
+                                <p>أحدث ماكينات التعبئة والتغليف الألمانية والسويسرية لضمان الجودة.</p>
+                            </div>
+                        </div>
+                        <div class="factory-card reveal reveal-delay-1">
+                            <div class="thumb"><i class="fas fa-flask"></i></div>
+                            <div class="info">
+                                <h4>معامل فحص متطورة</h4>
+                                <p>معامل مجهزة بأحدث أجهزة الفحص لضمان سلامة كل منتج قبل التوزيع.</p>
+                            </div>
+                        </div>
+                        <div class="factory-card reveal reveal-delay-2">
+                            <div class="thumb"><i class="fas fa-snowflake"></i></div>
+                            <div class="info">
+                                <h4>التبريد المتطور</h4>
+                                <p>نظام تبريد متكامل يضمن الحفاظ على الطزاجة من المصنع حتى المستهلك.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certs Panel -->
+                <div class="tab-panel" id="certs">
+                    <div class="section-header" style="margin-bottom: 40px;">
+                        <h2>شهادات الجودة</h2>
+                        <div class="section-line"></div>
+                        <p>معايير عالمية تضمن ثقتك في كل منتج</p>
+                    </div>
+                    <div class="mission-cards">
+                        <div class="mission-card reveal">
+                            <div class="icon"><i class="fas fa-certificate"></i></div>
+                            <h3>ISO 22000</h3>
+                            <p>نظام إدارة سلامة الغذاء العالمي، يضمن التحكم في كل مراحل الإنتاج.</p>
+                        </div>
+                        <div class="mission-card reveal reveal-delay-1">
+                            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                            <h3>HACCP</h3>
+                            <p>تحليل المخاطر ونقاط التحكم الحرجة لضمان أعلى مستويات السلامة.</p>
+                        </div>
+                        <div class="mission-card reveal reveal-delay-2">
+                            <div class="icon"><i class="fas fa-globe"></i></div>
+                            <h3>ISO 9001</h3>
+                            <p>نظام إدارة الجودة العالمي لضمان رضا العملاء في كل منتج.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NEWS PAGE ==================== -->
+    <div class="page" id="page-news">
+        <div class="news-hero">
+            <h1>أخبار دومتي</h1>
+            <p>آخر مستجدات الشركة والإعلانات الهامة</p>
+        </div>
+        <div class="news-grid">
+            <div class="news-card reveal">
+                <div class="thumb"><i class="fas fa-chart-line"></i></div>
+                <div class="content">
+                    <div class="date"><i class="fas fa-calendar-alt"></i> 15 مايو 2026</div>
+                    <h3>دومتي تحقق أرباحاً قياسية في الربع الأول</h3>
+                    <p>أعلنت شركة العربية للصناعات الغذائية (دومتي) عن تحقيق أرباح قياسية بلغت 12% نمواً في مبيعات الربع الأول من عام 2026.</p>
+                    <a href="#" class="read-more">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            <div class="news-card reveal reveal-delay-1">
+                <div class="thumb"><i class="fas fa-leaf"></i></div>
+                <div class="content">
+                    <div class="date"><i class="fas fa-calendar-alt"></i> 2 أبريل 2026</div>
+                    <h3>إطلاق خط إنتاج جديد للمنتجات العضوية</h3>
+                    <p>دومتي تطلق سلسلة جديدة من المنتجات العضوية 100% تحت اسم "دومتي أورجانيك" لتلبية الطلب المتزايد.</p>
+                    <a href="#" class="read-more">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            <div class="news-card reveal reveal-delay-2">
+                <div class="thumb"><i class="fas fa-award"></i></div>
+                <div class="content">
+                    <div class="date"><i class="fas fa-calendar-alt"></i> 20 مارس 2026</div>
+                    <h3>دومتي تحصل على جائزة أفضل علامة تجارية</h3>
+                    <p>فازت دومتي بجائزة أفضل علامة تجارية في قطاع الألبان والأجبان في حفل توزيع جوائز الصناعة المصرية.</p>
+                    <a href="#" class="read-more">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CAREERS PAGE ==================== -->
+    <div class="page" id="page-careers">
+        <div class="careers-hero">
+            <h1>انضم إلى فريق دومتي</h1>
+            <p>فرص وظيفية مميزة في بيئة عمل محفزة</p>
+        </div>
+        <div class="jobs-container">
+            <div class="tabs-bar" style="margin-bottom: 30px;">
+                <button class="tab-btn active" onclick="switchJobTab(this, 'all-jobs')">كل الوظائف</button>
+                <button class="tab-btn" onclick="switchJobTab(this, 'production')">الإنتاج</button>
+                <button class="tab-btn" onclick="switchJobTab(this, 'admin')">الإدارية</button>
+                <button class="tab-btn" onclick="switchJobTab(this, 'intern')">التدريب</button>
+            </div>
+
+            <div class="tab-panel active" id="all-jobs">
+                <div class="job-card reveal">
+                    <div class="job-info">
+                        <h3>مهندس صيانة ماكينات</h3>
+                        <div class="tags">
+                            <span class="highlight"><i class="fas fa-map-marker-alt"></i> 6 أكتوبر</span>
+                            <span><i class="fas fa-clock"></i> دوام كامل</span>
+                            <span><i class="fas fa-money-bill-wave"></i> 8,000 - 12,000 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="btn-apply" onclick="applyJob(this)">تقدم الآن</button>
+                </div>
+                <div class="job-card reveal reveal-delay-1">
+                    <div class="job-info">
+                        <h3>أخصائي جودة وسلامة غذائية</h3>
+                        <div class="tags">
+                            <span class="highlight"><i class="fas fa-map-marker-alt"></i> 6 أكتوبر</span>
+                            <span><i class="fas fa-clock"></i> دوام كامل</span>
+                            <span><i class="fas fa-money-bill-wave"></i> 7,000 - 10,000 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="btn-apply" onclick="applyJob(this)">تقدم الآن</button>
+                </div>
+                <div class="job-card reveal reveal-delay-2">
+                    <div class="job-info">
+                        <h3>مندوب مبيعات (القاهرة)</h3>
+                        <div class="tags">
+                            <span class="highlight"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                            <span><i class="fas fa-clock"></i> دوام كامل</span>
+                            <span><i class="fas fa-money-bill-wave"></i> 5,000 + عمولة</span>
+                        </div>
+                    </div>
+                    <button class="btn-apply" onclick="applyJob(this)">تقدم الآن</button>
+                </div>
+                <div class="job-card reveal reveal-delay-3">
+                    <div class="job-info">
+                        <h3>متدرب في قسم التسويق الرقمي</h3>
+                        <div class="tags">
+                            <span class="highlight"><i class="fas fa-map-marker-alt"></i> الجيزة</span>
+                            <span><i class="fas fa-clock"></i> 3 شهور</span>
+                            <span><i class="fas fa-money-bill-wave"></i> مكافأة شهرية</span>
+                        </div>
+                    </div>
+                    <button class="btn-apply" onclick="applyJob(this)">تقدم الآن</button>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="production">
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>مهندس صيانة ماكينات</h3>
+                        <div class="tags">
+                            <span class="highlight"><i class="fas fa-map-marker-alt"></i> 6 أكتوبر</span>
+                            <span><i class="fas fa-clock"></i> دوام كامل</span>
+                            <span><i class="fas fa-money-bill-wave"></i> 8,000 - 12,000 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="btn-apply" onclick="applyJob(this)">تقدم الآن</button>
+                </div>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>أخصائي جودة وسلامة غذائية</h3>
+                        <div class="tags">
+                            <span class="highlight"><i class="fas fa-map-marker-alt"></i> 6 أكتوبر</span>
+                            <span><i class="fas fa-clock"></i> دوام كامل</span>
+                            <span><i class="fas fa-money-bill-wave"></i> 7,000 - 10,000 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="btn-apply" onclick="applyJob(this)">تقدم الآن</button>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="admin">
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>مندوب مبيعات (القاهرة)</h3>
+                        <div class="tags">
+                            <span class="highlight"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                            <span><i class="fas fa-clock"></i> دوام كامل</span>
+                            <span><i class="fas fa-money-bill-wave"></i> 5,000 + عمولة</span>
+                        </div>
+                    </div>
+                    <button class="btn-apply" onclick="applyJob(this)">تقدم الآن</button>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="intern">
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>متدرب في قسم التسويق الرقمي</h3>
+                        <div class="tags">
+                            <span class="highlight"><i class="fas fa-map-marker-alt"></i> الجيزة</span>
+                            <span><i class="fas fa-clock"></i> 3 شهور</span>
+                            <span><i class="fas fa-money-bill-wave"></i> مكافأة شهرية</span>
+                        </div>
+                    </div>
+                    <button class="btn-apply" onclick="applyJob(this)">تقدم الآن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <div class="page" id="page-contact">
+        <div class="contact-hero">
+            <h1>تواصل معنا</h1>
+            <p>فريق خدمة العملاء جاهز لمساعدتك</p>
+        </div>
+        <section class="contact-section">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h2>معلومات التواصل</h2>
+                    <p>فريق خدمة العملاء بتاعنا جاهز يساعدك في أي وقت. إبعت لنا رسالتك وهنرد عليك في أسرع وقت.</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div><h4>العنوان</h4><p>32 شارع مراد، الجيزة — مصنع: مدينة 6 أكتوبر الصناعية</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div><h4>الخط الساخن</h4><p>19699</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div><h4>البريد الإلكتروني</h4><p>info@domty.com</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div><h4>ساعات العمل</h4><p>السبت - الخميس: 9:00 ص - 5:00 م</p></div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrap reveal reveal-delay-2">
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label>الاسم الكامل</label>
+                            <input type="text" placeholder="اكتب اسمك" required>
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الهاتف</label>
+                            <input type="tel" placeholder="01xxxxxxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label>البريد الإلكتروني</label>
+                            <input type="email" placeholder="example@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الموضوع</label>
+                            <select required>
+                                <option value="">اختر الموضوع</option>
+                                <option value="complaint">شكوى</option>
+                                <option value="suggestion">اقتراح</option>
+                                <option value="order">طلب منتجات</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>رسالتك</label>
+                            <textarea placeholder="اكتب رسالتك هنا..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>DOMTY</h3>
+                <p>طعم الحياة الطبيعي. نقدم لك منتجات ألبان وأجبان وعصائر طازجة وصحية بأعلى معايير الجودة العالمية منذ عام 1984.</p>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#home" onclick="navigateTo('home')">الرئيسية</a></li>
+                    <li><a href="#products" onclick="navigateTo('products')">منتجاتنا</a></li>
+                    <li><a href="#about" onclick="navigateTo('about')">عن الشركة</a></li>
+                    <li><a href="#news" onclick="navigateTo('news')">الأخبار</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>منتجاتنا</h4>
+                <ul>
+                    <li><a href="#products" onclick="navigateTo('products')">الأجبان</a></li>
+                    <li><a href="#products" onclick="navigateTo('products')">الألبان والحليب</a></li>
+                    <li><a href="#products" onclick="navigateTo('products')">العصائر الطبيعية</a></li>
+                    <li><a href="#products" onclick="navigateTo('products')">المخبوزات</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>المساعدة</h4>
+                <ul>
+                    <li><a href="#contact" onclick="navigateTo('contact')">تواصل معنا</a></li>
+                    <li><a href="#careers" onclick="navigateTo('careers')">الوظائف</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>تواصل</h4>
+                <ul>
+                    <li><a href="tel:19699"><i class="fas fa-phone"></i> 19699</a></li>
+                    <li><a href="mailto:info@domty.com"><i class="fas fa-envelope"></i> info@domty.com</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> الجيزة، مصر</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة © 2026 Arabian Food Industries (Domty) | سعر السهم: 25.75 جنيه</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== LOADER =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // ===== SPA NAVIGATION =====
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Show target page
+            document.getElementById('page-' + pageId).classList.add('active');
+            // Update nav active state
+            document.querySelectorAll('.nav-desktop a, .mobile-nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('data-page') === pageId || a.getAttribute('href') === '#' + pageId) {
+                    a.classList.add('active');
+                }
+            });
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Update URL hash
+            window.location.hash = pageId;
+        }
+
+        // Handle initial hash on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            if (hash && document.getElementById('page-' + hash)) {
+                navigateTo(hash);
+            }
+        });
+
+        // ===== MOBILE NAV =====
+        function openMobileNav() {
+            document.getElementById('mobileNav').classList.add('open');
+            document.getElementById('mobileOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileNav() {
+            document.getElementById('mobileNav').classList.remove('open');
+            document.getElementById('mobileOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ===== HEADER SCROLL =====
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // ===== TABS SYSTEM =====
+        function switchTab(btn, panelId) {
+            // Update buttons
+            btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            // Update panels
+            const panels = btn.closest('.section-container').querySelectorAll('.tab-panel');
+            panels.forEach(p => p.classList.remove('active'));
+            document.getElementById(panelId).classList.add('active');
+        }
+
+        function switchAboutTab(btn, panelId) {
+            btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#page-about .tab-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(panelId).classList.add('active');
+        }
+
+        function switchJobTab(btn, panelId) {
+            btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#page-careers .tab-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(panelId).classList.add('active');
+        }
+
+        // ===== ADD TO CART =====
+        function addToCart(btn) {
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.style.background = 'linear-gradient(135deg, var(--fresh-teal), var(--fresh-green))';
+            btn.style.transform = 'scale(1.15)';
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.style.background = '';
+                btn.style.transform = '';
+            }, 1500);
+        }
+
+        // ===== FORM SUBMIT =====
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-submit');
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> تم الإرسال بنجاح!';
+                btn.style.background = 'linear-gradient(135deg, var(--fresh-teal), var(--fresh-green))';
+                e.target.reset();
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 2000);
+            }, 1500);
+        }
+
+        // ===== APPLY JOB =====
+        function applyJob(btn) {
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري...';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> تم التقديم';
+                btn.style.background = 'linear-gradient(135deg, var(--fresh-teal), var(--fresh-green))';
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.style.background = '';
+                }, 2000);
+            }, 1200);
+        }
+
+        // ===== INTERSECTION OBSERVER =====
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Re-observe on page change
+        const pageObserver = new MutationObserver(() => {
+            document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+        });
+        document.querySelectorAll('.page').forEach(p => pageObserver.observe(p, { attributes: true, attributeFilter: ['class'] }));
+    </script>
+</body>
+</html>
